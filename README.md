@@ -116,6 +116,11 @@ lydite owns no service schema and hard-codes no container runtime: it probes for
 and names the one it found. `wait: healthy` needs the compose service to declare a healthcheck, and
 is refused rather than quietly downgraded when it does not.
 
+`setup:` runs before the suite, and not before `lydite scan`. A component whose code does not compile
+without it, such as a Tauri app that needs system libraries, sets `setup_before_scan: true`, and the
+scan runs the same commands first. That holds on your own machine too, so a setup that installs
+packages installs them there.
+
 Components run concurrently. `--concurrency` bounds how many at once (4 by default, or `max` for
 one slot per selected component), and two components that publish the same host port — or that are
 rooted at the same directory — run one after the other, because those conflicts are physical.
@@ -199,8 +204,8 @@ before it can read its own config.
 
 `@v1` is a floating major alias, moved onto each new `v1.x.y` release rather than pinned — so
 consumers pick up scanner fixes without a bump PR every time. Pin an exact `@v1.x.y` instead if you
-need a release to stay put. See the `bump-version` skill for how a release is cut and the alias
-moved.
+need a release to stay put. Both are tags of `lydite/actions`, which releases separately from the CLI
+in this repository.
 
 ## Contributing
 
